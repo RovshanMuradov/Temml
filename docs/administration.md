@@ -413,11 +413,27 @@ Where to find font files:
 [Noto]: https://github.com/notofonts/math
 [Mathematical OpenType Fonts]: https://fred-wang.github.io/MathFonts/
 
+## Font size
+
 If you want a different math font size, you can add a rule to your own page’s
 CSS, like this example:
 
 ```css
 math { font-size: 125%; }
+```
+
+## Inline math layout
+
+In Chromium, Temml uses `display: inline-flex` to wrap inline math and adds
+`0.5ex` of top and bottom padding to each top-level `<mrow>`. To use the
+browser’s native math layout and remove that padding, add this rule after
+Temml’s stylesheet:
+
+```css
+math:not([display="block"]) {
+  display: inline math;
+  --tml-mrow-padding: 0;
+}
 ```
 
 # Equation numbering
